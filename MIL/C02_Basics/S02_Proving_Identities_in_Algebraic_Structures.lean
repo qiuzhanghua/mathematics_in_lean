@@ -187,6 +187,18 @@ theorem mul_inv_cancel (a : G) : a * a⁻¹ = 1 := by
   -- inv_mul_cancel 消成 1，最后 one_mul
   rw [← h, ← mul_assoc, inv_mul_cancel, one_mul]
 
+-- or
+example (a : G) : a * a⁻¹ = 1 := by
+  calc
+    a * a⁻¹ = 1 * (a * a⁻¹) := by rw [one_mul]
+    _ = ((a * a⁻¹)⁻¹ * (a * a⁻¹)) * (a * a⁻¹) := by rw [inv_mul_cancel]
+    _ = (a * a⁻¹)⁻¹ * ((a * a⁻¹) * (a * a⁻¹)) := by rw [mul_assoc]
+    _ = (a * a⁻¹)⁻¹ * (a * (a⁻¹ * (a * a⁻¹))) := by rw [mul_assoc]
+    _ = (a * a⁻¹)⁻¹ * (a * ((a⁻¹ * a) * a⁻¹)) := by rw [← mul_assoc a⁻¹ a]
+    _ = (a * a⁻¹)⁻¹ * (a * (1 * a⁻¹)) := by rw [inv_mul_cancel]
+    _ = (a * a⁻¹)⁻¹ * (a * a⁻¹) := by rw [one_mul]
+    _ = 1 := by rw [inv_mul_cancel]
+
 theorem mul_one (a : G) : a * 1 = a := by
   -- 反过来用 inv_mul_cancel：把 1 写成 a⁻¹ * a，再用 mul_inv_cancel 把 a * a⁻¹ 消掉
   rw [← inv_mul_cancel a, ← mul_assoc, mul_inv_cancel, one_mul]
